@@ -253,3 +253,13 @@ td.num { white-space: nowrap; }
   .dayhero > :is(img,svg) { display: none; }
   .dayhero .cap { position: static; padding: 5px 0; background: none; color: black; }
 }
+
+.story-guide { max-width: 50rem; margin: auto; padding: 2rem var(--gutter) 4rem; }
+.story-guide h1, .story-guide h3 { font-family: var(--display); }
+.story-guide nav ul { columns: 2 15rem; padding-inline-start: 1.4rem; }
+.story-guide nav li { break-inside: avoid; padding-block: .2rem; }
+.story-guide h2 { margin-block: 3rem 1rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.story-guide h3 { font-size: 1.55rem; margin-top: 2rem; }
+.story-guide h4 { font-size: 1.12rem; margin-block: 1.4rem .5rem; }
+.story-guide p { margin-block: .8rem; line-height: 1.9; }
+.story-guide footer { margin-top: 2rem; }

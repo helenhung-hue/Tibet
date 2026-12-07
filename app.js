@@ -127,6 +127,31 @@ function renderAltitude() {
 }
 renderAltitude();
 
+const stopStories = [
+  [/佛掌沙丘/, '佛掌沙丘'],
+  [/雅魯藏布大峽谷/, '雅魯藏布大峽谷'],
+  [/索松村/, '索松村'],
+  [/南迦巴瓦/, '南迦巴瓦峰'],
+  [/雅尼濕地/, '雅尼濕地'],
+  [/色季拉山口/, '色季拉山口'],
+  [/新措/, '新措'],
+  [/結巴村/, '結巴村'],
+  [/巴松措（/, '巴松措、錯高村與錯宗工布寺'],
+  [/米拉山/, '米拉山一帶'],
+  [/崗巴拉山口|羊湖湖邊/, '崗巴拉山口與羊卓雍措'],
+  [/卡若拉冰川/, '卡若拉冰川'],
+  [/滿拉水庫/, '滿拉水庫'],
+  [/扎什倫布寺/, '扎什倫布寺'],
+  [/拉魯濕地/, '拉魯濕地'],
+  [/羅布林卡/, '羅布林卡'],
+  [/那根拉山口/, '那根拉山口'],
+  [/納木措（/, '納木措與扎西半島'],
+  [/^布達拉宮$/, '布達拉宮'],
+  [/大昭寺/, '大昭寺'],
+  [/八廓街/, '八廓街'],
+  [/布達拉宮夜景/, '布達拉宮廣場與宗角祿康公園'],
+];
+
 function renderDay(day) {
   const { n, hotel } = day;
   const before = DAYS[n - 1];
@@ -144,10 +169,12 @@ function renderDay(day) {
   if (day.sun) facts.push(['日出 / 日落（約）', day.sun.join(' / ')]);
 
   const timeline = day.plan.map(stop => {
+    const story = stopStories.find(([pattern]) => pattern.test(stop.b));
+    const storyLink = story ? `<p><a href="stories.html#${story[1]}">景點故事 · ${story[1]}</a></p>` : '';
     const key = photoByScene.get(stop.img);
     const picture = stop.img && stop.img !== day.hero ? `<figure class="pic">${sceneMarkup(stop.img)}${key ? `<figcaption>${photos[key].label} · <a href="#credits">相片來源</a></figcaption>` : ''}</figure>` : '';
     return `<div class="ti${stop.key ? ' key' : ''}"><div class="tm">${stop.t}</div><div class="rail" aria-hidden="true"></div>
-      <div class="body"><b>${stop.b}${stop.alt ? `<span class="altchip">${altitude(stop.alt)}</span>` : ''}</b>${stop.p ? `<p>${stop.p}</p>` : ''}${picture}</div></div>`;
+      <div class="body"><b>${stop.b}${stop.alt ? `<span class="altchip">${altitude(stop.alt)}</span>` : ''}</b>${stop.p ? `<p>${stop.p}</p>` : ''}${storyLink}${picture}</div></div>`;
   }).join('');
   const hotelTel = hotel?.tel?.replace(/\s/g, '');
   const hotelCard = hotel ? `<section class="panel hotelcard"><h3>今晚住宿</h3><p><strong>${hotel.name}</strong>${hotel.en ? `<br><span class="muted">${hotel.en}</span>` : ''}</p><p>${hotel.note}</p>

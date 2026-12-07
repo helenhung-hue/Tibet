@@ -1,9 +1,9 @@
 const prefix = `tibet-guide:${self.registration.scope}:`;
-const cacheName = `${prefix}v1`;
+const cacheName = `${prefix}v2`;
 const shell = new URL('./', self.registration.scope).href;
 const index = new URL('index.html', shell).href;
 const files = [
-  'styles.css', 'trip-data.js', 'app.js',
+  'stories.html', 'styles.css', 'trip-data.js', 'app.js',
   'assets/photos/namcha.webp', 'assets/photos/basum.webp', 'assets/photos/yamdrok.webp',
   'assets/photos/namtso.webp', 'assets/photos/potala.webp',
   'assets/photos/monastery.webp', 'assets/photos/jokhang.webp'
@@ -40,6 +40,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   url.search = '';
+  url.hash = '';
   const isHome = request.mode === 'navigate' && [shell, index].includes(url.href);
   if (!isHome && !files.includes(url.href)) return;
   event.respondWith((async () => {
