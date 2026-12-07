@@ -8,6 +8,7 @@
   <title>冬遊西藏 2026 · 行程手冊</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="trip-data.js"></script>
+  <script defer src="story-data.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -36,7 +37,7 @@
         <p class="hero-date"><span aria-hidden="true"></span><time datetime="2026-12-24">2026.12.24</time> — <time datetime="2027-01-03">2027.01.03</time></p>
         <h1 id="trip-title">冬遊西藏<span lang="en">Tibet in Winter</span></h1>
         <p class="intro">從林芝的雪峰與森林，走到羊卓雍措、納木措，再回到拉薩的寺院和老城。</p>
-        <div class="hero-actions"><a class="button primary" href="#itinerary">查看每日行程 <span aria-hidden="true">↓</span></a><a class="button" href="stories.html">景點故事</a></div>
+        <div class="hero-actions"><a class="button primary" href="#itinerary">查看每日行程 <span aria-hidden="true">↓</span></a><button class="button outline" data-place="">景點故事</button></div>
         <div class="countdown">
           <div id="count-note">距離降落林芝</div>
           <div id="count" class="count" aria-label="降落林芝倒數">
@@ -240,6 +241,11 @@
     <div id="daybody"></div>
   </section>
 </main>
+  <dialog id="place-reader" aria-labelledby="reader-title">
+    <header class="reader-bar"><button id="reader-list">‹ 景點目錄</button><button id="reader-close" aria-label="關閉景點故事">關閉 ×</button></header>
+    <div id="reader-page"></div>
+  </dialog>
+  <script defer src="reader.js"></script>
 
 <footer class="site-footer">
   <div class="wrap footer-grid">

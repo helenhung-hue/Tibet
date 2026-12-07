@@ -170,7 +170,7 @@ function renderDay(day) {
 
   const timeline = day.plan.map(stop => {
     const story = stopStories.find(([pattern]) => pattern.test(stop.b));
-    const storyLink = story ? `<p><a href="stories.html#${story[1]}">景點故事 · ${story[1]}</a></p>` : '';
+    const storyLink = story ? `<p><button class="story-open" data-place="${story[1]}">閱讀景點故事 <span aria-hidden="true">↗</span></button></p>` : '';
     const key = photoByScene.get(stop.img);
     const picture = stop.img && stop.img !== day.hero ? `<figure class="pic">${sceneMarkup(stop.img)}${key ? `<figcaption>${photos[key].label} · <a href="#credits">相片來源</a></figcaption>` : ''}</figure>` : '';
     return `<div class="ti${stop.key ? ' key' : ''}"><div class="tm">${stop.t}</div><div class="rail" aria-hidden="true"></div>
