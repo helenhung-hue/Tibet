@@ -1,44 +1,4 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>冬遊西藏 · 每日行程</title>
-<link rel="stylesheet" href="field-guide.css">
-<script defer src="trip-data.js"></script>
-<script defer src="story-data.js"></script>
-<script defer src="field-guide.js"></script>
-</head><body>
-<header class="mast"><div class="mast-inner"><a href="./#plan" aria-label="返回旅程總覽"><strong>冬遊西藏</strong></a><label>選擇日期 <select id="days"></select></label></div></header>
-<div class="hero"><div class="hero-inner"><div class="day"></div><h1></h1><p></p></div><small></small></div>
-<main><nav aria-label="當天時間表"><h2>當天行程</h2><div id="schedule"></div></nav>
-<section><label class="mobile">當天時間表<select id="stops"></select></label><article id="stop"></article></section></main>
-<template id="first-4">
-<p class="location">丹娘鄉　／　雅魯藏布江北岸</p><figure><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="雪山下的沙丘"><defs><linearGradient id="s1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5fcf"/><stop offset=".6" stop-color="#5d97e6"/><stop offset="1" stop-color="#bcd8f5"/></linearGradient><linearGradient id="s1w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f86c9"/><stop offset="1" stop-color="#2b5c9c"/></linearGradient></defs><rect width="320" height="180" fill="url(#s1g)"/><clipPath id="s1c"><path d="M0 180 L0.0 87.7 L8.0 92.4 L16.0 95.0 L24.0 96.0 L32.0 96.1 L40.0 95.9 L48.0 96.1 L56.0 96.7 L64.0 97.5 L72.0 97.9 L80.0 97.5 L88.0 96.1 L96.0 93.6 L104.0 90.4 L112.0 87.9 L120.0 87.2 L128.0 88.3 L136.0 90.4 L144.0 92.2 L152.0 92.9 L160.0 92.4 L168.0 90.7 L176.0 88.6 L184.0 86.9 L192.0 86.2 L200.0 86.2 L208.0 86.1 L216.0 84.8 L224.0 81.5 L232.0 76.2 L240.0 69.9 L248.0 64.4 L256.0 61.5 L264.0 62.2 L272.0 65.7 L280.0 70.2 L288.0 74.2 L296.0 76.9 L304.0 78.5 L312.0 80.0 L320.0 82.4 L320 180 Z"/></clipPath><path d="M0 180 L0.0 87.7 L8.0 92.4 L16.0 95.0 L24.0 96.0 L32.0 96.1 L40.0 95.9 L48.0 96.1 L56.0 96.7 L64.0 97.5 L72.0 97.9 L80.0 97.5 L88.0 96.1 L96.0 93.6 L104.0 90.4 L112.0 87.9 L120.0 87.2 L128.0 88.3 L136.0 90.4 L144.0 92.2 L152.0 92.9 L160.0 92.4 L168.0 90.7 L176.0 88.6 L184.0 86.9 L192.0 86.2 L200.0 86.2 L208.0 86.1 L216.0 84.8 L224.0 81.5 L232.0 76.2 L240.0 69.9 L248.0 64.4 L256.0 61.5 L264.0 62.2 L272.0 65.7 L280.0 70.2 L288.0 74.2 L296.0 76.9 L304.0 78.5 L312.0 80.0 L320.0 82.4 L320 180 Z" fill="#7b8fb8"/><rect x="0" y="0" width="320" height="82" fill="#f7fbff" clip-path="url(#s1c)" opacity=".95"/><path d="M0 160 C70 140 110 172 170 150 S270 136 320 150 L320 168 C260 158 210 182 160 168 S60 160 0 178 Z" fill="#5d9fc0" opacity=".9"/><path d="M0 150 C50 128 90 132 140 146 S240 120 320 140 L320 180 L0 180 Z" fill="#d8b47a"/><path d="M0 165 C70 150 130 160 190 170 S280 150 320 160 L320 180 L0 180 Z" fill="#c49a5c"/></svg><figcaption>丹娘河谷　／　地貌示意</figcaption></figure><p class="lead">在丹娘鄉，雅魯藏布江北岸山麓有一片米黃色的細沙。從對岸望去，沙丘和江中倒影上下相接，形似一雙合十的手掌，「佛掌沙丘」由此得名。</p>
-<dl><div><dt>別名</dt><dd>丹娘沙丘、丹娘江心沙丘島</dd></div><div><dt>所在位置</dt><dd>林芝市米林市丹娘鄉，雅魯藏布江北岸</dd></div><div><dt>前往方向</dt><dd>觀景點在 G219 崗派公路旁，距林芝市區約 60 公里，沿線可續往派鎮及索松村。</dd></div></dl>
-<h3>河沙如何堆上山麓？</h3><p>江水先把泥沙帶到河段並沉積。秋末至翌年春末水位下降，河灘、沙洲上的細沙露出水面。丹娘正處河谷風口，冬春強勁的西風把乾沙從河床吹向岸邊。沙粒反覆搬運、落下，逐年堆成今天的沙丘。據條目記載，在米林市境內，其規模僅次於臥龍大沙丘。</p>
-<h3>十二月的江谷</h3><p>行程在枯水季到訪。水位較低時，附近江心可能露出一片形似鯽魚的沙灘，長約一公里，最寬處約二百米。這些尺寸指季節性沙灘；「佛掌」的名稱則來自岸邊沙丘與倒影的輪廓。</p>
-<details><summary>地方傳說 · 拉崗村與桑巴村</summary><p>當地傳說，獵人德多救下一位龍女，獲贈一面能預見未來的鏡子，條件是守住秘密。德多從鏡中看見拉崗村將被風沙掩埋，選擇通知村民逃生，自己卻化為龜形石。傳說把村民另建桑巴村及「秘密村」的名稱與此事相連。這段口述傳說屬地方文化，村落遷移的年代與經過尚待史料佐證。</p></details>
-<details><summary>保育與景區發展 · 2020 至 2025 年</summary><p>2020 年的居住區保護方案包括種植砂生槐、固沙草及沙棘等植物，並在沙丘周邊設護林帶。2022 年，當時的米林縣啟動桑巴村景點提升工程，採購項目包括滑索及滑道設施。</p><p>百度百科條目把景區列為國家 2A 級旅遊景區，並記錄 2025 年推出的滑沙、沙灘車及駱駝體驗。這些是當年的開發記錄，冬季當日可用設施須以現場公告為準。</p></details>
-<details><summary>開放時間與資料來源</summary><p>條目所列冬季時段為 11 月 1 日至 3 月 31 日 09:30–17:30；夏季為 4 月 1 日至 10 月 31 日 09:00–19:30。此行安排 13:30 到訪，出發前宜核實當日公告。</p><p>景點資料依百度百科〈佛掌沙丘〉摘錄整理；到訪時間及前後站來自本團行程。</p></details>
-</template>
-<template id="first-5">
-<p class="location">林芝　／　雅魯藏布江下游</p>
-<p class="lead">從林芝向東，雅魯藏布江在派鎮附近進入峽谷，繞過南迦巴瓦峰，再穿越喜馬拉雅山脈東端。山峰、江流與今天經過的村落，都在這個大轉彎的地形中。</p>
-<h3>同一條江，兩段河名</h3><p>雅魯藏布江是布拉馬普特拉河的上游。江水在高原上長距離向東流，進入峽谷後急劇下降。據景區地理資料，派鎮一帶河面約海拔 2,900 米；到上段峽谷末端、帕隆藏布匯入附近，河面已降至約 1,500 米。這約 1,400 米指兩處河面的高差。</p>
-<h3>景區裡的直白村與河彎</h3><p>文旅部景區簡介列出的地點包括南迦巴瓦西壁下的直白村、直白大拐彎、親水台及古桑樹。沿江移動時，山壁會遮住下一段河道；從親水台所見的一道彎，只是整條峽谷中的一段。</p>
-<details><summary>本團安排與資料來源</summary><p>15:00 為行程預定到訪時間，景區內轉乘觀光車，門票及車費自費。上述地名用於認識景區，實際停靠點以當日安排為準。</p><p>資料：文化和旅遊部 5A 景區名錄〈林芝市雅魯藏布大峽谷〉中文簡介；同一景區資料庫收錄的英文百科地理簡介〈Yarlung Tsangpo Grand Canyon〉。兩處河面高度取自後者。</p></details>
-</template>
-<template id="first-6">
-<p class="location">米林市派鎮　／　今晚住宿</p>
-<p class="lead">索松村是派鎮轄下的村落。本日路線先在丹娘鄉看佛掌沙丘，再到派鎮一帶遊峽谷、入住索松村。兩站都靠近雅魯藏布江，行政上分屬不同的鄉鎮。</p>
-<h3>在地圖上辨認村名</h3><p>2023 年統計用區劃資料將索松村列在派鎮之下，同鎮另列達林村與格嘎村。查車程或住宿時，以「米林市派鎮索松村」辨認目的地，可區分村內住宿點與範圍較大的雅魯藏布大峽谷景區。</p>
-<h3>索松村在這段行程的位置</h3><p>本團安排約 17:00 在村內入住季楓度假酒店，晚間和翌晨都從谷地觀察南迦巴瓦峰。行程表列住宿海拔約 2,900 米，山峰海拔則約 7,782 米；兩個數字分別指住宿區與峰頂。</p>
-<details><summary>資料來源</summary><p>村、鎮隸屬：2023 年統計用區劃代碼公開資料整理本《Administrative-divisions-of-China》，派鎮 540481101、索松村 540481101209。酒店、預定時間及住宿高度：本團行程。</p></details>
-</template>
-<template id="first-7">
-<p class="location">南迦巴瓦峰　／　索松村觀景</p>
-<p class="lead">南迦巴瓦峰（Namcha Barwa）高約 7,782 米，位於喜馬拉雅山脈東端。下午看見的雅魯藏布大峽谷正繞過這座山；直白村所在的是山峰西壁一側。</p>
-<h3>為甚麼山谷已暗，峰頂仍然發亮？</h3><p>傍晚太陽接近地平線，低處的村落可能先落入鄰近山脊的陰影，高峰仍受陽光直射。此時陽光穿過較長的大氣路徑，照在雪面上可呈暖金色至橙紅色。行程中的「日照金山」指這種短暫光照，是否出現取決於太陽與峰頂之間的雲層。</p>
-<h3>日落與翌晨的兩次觀察</h3><p>今晚預定 18:30 在索松村觀景，行程估算日落約 18:45；翌日 08:00 再等候日出。兩次觀察之間，太陽的方位改變，同一列山脊受光的坡面亦會不同。預估日落時間與峰頂最後受光的時刻可能有差異。</p>
-<details><summary>資料來源</summary><p>山峰高度與江流走向：〈Yarlung Tsangpo Grand Canyon〉地理簡介。直白村與山峰西壁的位置：文化和旅遊部〈林芝市雅魯藏布大峽谷〉景區簡介。日出及日落安排：本團行程。</p></details>
-</template>
-</body></html>
+<html lang="zh-Hant"><meta charset="utf-8"><title>冬遊西藏 · 每日行程</title>
+<script>location.replace('./' + location.search + (location.hash || '#itinerary'));</script>
+<a href="./#itinerary">開啟每日行程</a></html>

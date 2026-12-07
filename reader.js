@@ -25,9 +25,10 @@ function renderReader() {
   const story = Object.hasOwn(placeStories, name) && placeStories[name];
   listButton.hidden = !story;
   if (story) {
+    const reviewed = [...document.querySelectorAll('template[data-fact-title]')].find(item => item.dataset.factTitle === name);
     readerPage.innerHTML = `<div class="reader-art" aria-hidden="true">${placeArt(name, false)}</div>
       <article class="reader-text"><small>第 ${story.day} 天 · ${DAYS[story.day].area}</small>
-      <h2 id="reader-title" tabindex="-1">${name}</h2>${placeFacts(name)}</article>`;
+      <h2 id="reader-title" tabindex="-1">${name}</h2>${reviewed?.innerHTML || placeFacts(name)}</article>`;
   } else {
     readerPage.innerHTML = `<section class="place-index"><h2 id="reader-title" tabindex="-1">景點資料</h2>
       <label>按行程瀏覽 <select id="reader-day"><option value="">全部景點</option>${DAYS.slice(1, 9).map(day => `<option value="${day.n}">第 ${day.n} 天 · ${day.area}</option>`).join('')}</select></label>

@@ -127,15 +127,12 @@ function renderAltitude() {
 }
 renderAltitude();
 
-function renderDay(day) {
+function renderDay(day, stopIndex) {
   const { n, hotel } = day;
   const before = DAYS[n - 1];
   const after = DAYS[n + 1];
   const extra = support[n];
   const heroPhoto = photoByScene.get(day.hero);
-  const next = byId('db-next');
-  next.href = after ? `#day-${after.n}` : '#itinerary';
-  next.textContent = after ? '下一天 ›' : '回到總覽';
   byId('day-picker').value = n;
 
   const facts = [['日期', dayDate(day)]];
@@ -143,14 +140,16 @@ function renderDay(day) {
   if (day.peak) facts.push(['當日最高點', `約 ${altitude(day.peak)}`, day.peak >= 4500 ? 'robe' : '']);
   if (day.sun) facts.push(['日出 / 日落（約）', day.sun.join(' / ')]);
 
-  const timeline = day.plan.map(stop => {
-    const story = stopStories.find(([pattern]) => pattern.test(stop.b));
-    const factsPanel = story ? `<details class="stop-facts"><summary>景點資料 · ${story[1]}</summary><div>${placeFacts(story[1])}</div></details>` : '';
-    const key = photoByScene.get(stop.img);
-    const picture = stop.img && stop.img !== day.hero ? `<figure class="pic">${sceneMarkup(stop.img)}${key ? `<figcaption>${photos[key].label} · <a href="#credits">相片來源</a></figcaption>` : ''}</figure>` : '';
-    return `<div class="ti${stop.key ? ' key' : ''}"><div class="tm">${stop.t}</div><div class="rail" aria-hidden="true"></div>
-      <div class="body"><b>${stop.b}${stop.alt ? `<span class="altchip">${altitude(stop.alt)}</span>` : ''}</b>${stop.p ? `<p>${stop.p}</p>` : ''}${factsPanel}${picture}</div></div>`;
-  }).join('');
+  const stop = day.plan[stopIndex];
+  const place = stopStories.find(([pattern]) => pattern.test(stop.b))?.[1];
+  const reviewed = n === 1 ? byId(`first-${stopIndex}`) : null;
+  const art = stop.img ? `<figure class="stop-art">${scene(stop.img)}<figcaption>${stop.img.label} · 場景示意</figcaption></figure>` : '';
+  const content = reviewed?.innerHTML || `${art}<p class="lead">${stop.p}</p>${place ? placeFacts(place) : ''}`;
+  const stopLink = i => `#day-${n}-stop-${i}`;
+  const schedule = day.plan.map((item, i) => `<a href="${stopLink(i)}" ${i === stopIndex ? 'aria-current="step"' : ''}><time>${item.t}</time><span>${item.b}</span></a>`).join('');
+  byId('stops').replaceChildren(...day.plan.map((item, i) => new Option(`${item.t}　${item.b}`, i)));
+  byId('stops').value = stopIndex;
+  const nextStop = day.plan[stopIndex + 1];
   const hotelTel = hotel?.tel?.replace(/\s/g, '');
   const hotelCard = hotel ? `<section class="panel hotelcard"><h3>今晚住宿</h3><p><strong>${hotel.name}</strong>${hotel.en ? `<br><span class="muted">${hotel.en}</span>` : ''}</p><p>${hotel.note}</p>
     ${hotel.addr ? `<p class="small muted">${hotel.addr}</p>` : ''}${hotelTel ? `<p class="small"><a class="mono" id="htel" href="tel:${hotelTel}">${hotel.tel}</a> <button class="copy" data-copy="${hotelTel}" data-sel="htel">複製</button></p>` : ''}</section>` : '';
@@ -159,24 +158,28 @@ function renderDay(day) {
     return `<li><a href="https://uri.amap.com/search?${query}" target="_blank" rel="noopener">${label} · 高德地圖</a></li>`;
   }).join('')}</ul></section>` : '';
   byId('daybody').innerHTML = `
-    <header class="dayhero">${sceneMarkup(day.hero, true)}<div class="cap"><div class="dn">${dayCode(day)} · ${dayDate(day)} · ${day.area}</div><h1 id="day-title" tabindex="-1">${day.title}</h1></div></header>
+    <header class="dayhero">${sceneMarkup(day.hero, true)}<div class="cap"><div class="dn">${dayCode(day)} · ${dayDate(day)} · ${day.area}</div><h3 id="day-title" tabindex="-1">${day.title}</h3></div></header>
     ${heroPhoto ? `<p class="day-credit">${photoCredit(heroPhoto)}</p>` : ''}
     <div class="facts">${facts.map(([label, value, cls]) => `<div class="fact"><span>${label}</span><b class="${cls || ''}">${value}</b></div>`).join('')}</div>
-    <div class="day-layout">
-      <section class="panel timeline-panel"><h3>時間表</h3><div class="timeline">${timeline}</div><p class="small muted">時間以當地時間（UTC+8）顯示，實際安排視乎路況及景區開放。插圖為場景示意。</p></section>
-      <aside class="day-side" aria-label="當天資料">
+    <div class="route-layout">
+      <nav class="stop-list" aria-label="當天時間表"><h3>當天時間表</h3>${schedule}</nav>
+      <article class="stop-detail"><small>${day.date}　·　${stop.t}${stop.alt ? '　·　約 ' + altitude(stop.alt) : ''}</small>
+        <h3 class="stop-title" id="selected-stop" tabindex="-1">${stop.b}</h3>${content}
+        ${nextStop ? `<a class="button primary next-stop" href="${stopLink(stopIndex + 1)}">下一站　${nextStop.t}　${nextStop.b} →</a>` : ''}
+      </article>
+    </div>
+    <details class="daily-notes"><summary>當天住宿、提醒與地圖</summary><aside class="day-side" aria-label="當天資料">
         ${extra?.backup ? `<section class="panel winter-card"><h3>今日備案</h3><p>${extra.backup}</p></section>` : ''}
         ${hotelCard}
         ${day.tips.length ? `<section class="panel regular-tips"><h3>當天提醒</h3><ul class="tiplist">${day.tips.map(tip => `<li>${tip}</li>`).join('')}</ul></section>` : ''}
         ${mapLinks}
-      </aside>
-    </div>
+      </aside></details>
     <nav class="pager" aria-label="上下一天">${before ? `<a class="text-link" href="#day-${before.n}">‹ ${before.title}</a>` : ''}${after ? `<a class="text-link" href="#day-${after.n}">${after.title} ›</a>` : ''}</nav>`;
 }
 
-const views = ['plan', 'prep', 'expect', 'info', 'dayview'];
+const views = ['plan', 'prep', 'expect', 'info'];
 const anchors = { itinerary: ['plan', 'itinerary-title'], altitude: ['plan', 'altitude-title'], winter: ['expect', 'winter-title'], offline: [null, 'offline-title'], credits: [null, 'credits'] };
-const headings = { plan: 'trip-title', prep: 'prep-title', expect: 'expect-title', info: 'info-title', dayview: 'day-title' };
+const headings = { plan: 'trip-title', prep: 'prep-title', expect: 'expect-title', info: 'info-title' };
 let currentView = 'plan';
 
 function route(focus = true) {
@@ -185,29 +188,32 @@ function route(focus = true) {
     byId('main-content').focus();
     return;
   }
-  const match = /^day-(\d+)$/.exec(hash);
+  const match = /^day-(\d+)(?:-stop-(\d+))?$/.exec(hash);
   const day = match ? DAYS.find(entry => entry.n === Number(match[1])) : null;
   const anchor = anchors[hash];
-  const view = day ? 'dayview' : anchor ? anchor[0] || currentView : ['prep', 'expect', 'info'].includes(hash) ? hash : 'plan';
+  const view = day ? 'plan' : anchor ? anchor[0] || currentView : ['prep', 'expect', 'info'].includes(hash) ? hash : 'plan';
   currentView = view;
-  if (day) renderDay(day);
+  if (day) renderDay(day, day.plan[Number(match[2])] ? Number(match[2]) : 0);
   views.forEach(id => { byId(id).hidden = id !== view; });
   document.querySelectorAll('[data-view]').forEach(link => {
-    if (link.dataset.view === (view === 'dayview' ? 'plan' : view)) link.setAttribute('aria-current', view === 'dayview' ? 'location' : 'page');
+    if (link.dataset.view === view) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
   document.title = day ? `${day.title} · 冬遊西藏 2026` : '冬遊西藏 2026 · 行程手冊';
 
   if (hash === 'credits') byId('credits').open = true;
-  const target = byId(anchor?.[1] || headings[view]);
+  const target = byId(day ? (match[2] ? 'selected-stop' : 'day-title') : anchor?.[1] || headings[view]);
   if (focus && target) {
     const focusTarget = hash === 'credits' ? target.querySelector('summary') : target;
     if (!focusTarget.hasAttribute('tabindex') && focusTarget.tagName !== 'SUMMARY') focusTarget.tabIndex = -1;
     focusTarget.focus({ preventScroll: true });
   }
-  if (anchor) target.scrollIntoView();
+  if (hash === 'altitude') document.querySelector('.route-overview').open = true;
+  if (anchor || day) target.scrollIntoView();
   else window.scrollTo(0, 0);
 }
+byId('stops').addEventListener('change', event => { location.hash = `day-${byId('day-picker').value}-stop-${event.target.value}`; });
+renderDay(DAYS[1], 4);
 window.addEventListener('hashchange', () => route());
 route(false);
 
