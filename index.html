@@ -59,7 +59,7 @@
     </dl>
 
     <section class="itinerary" id="itinerary" aria-labelledby="itinerary-title">
-      <div class="section-heading"><div><h2 id="itinerary-title" tabindex="-1">每日行程</h2><p>由香港出發至回港。點選日期查看時間表、住宿和當天提醒。</p></div><div class="heading-links"><a class="text-link" href="#altitude">海拔速查</a><a class="text-link" href="#info">航班與酒店</a></div></div>
+      <div class="section-heading"><div><h2 id="itinerary-title" tabindex="-1">每日行程</h2><p>由香港出發至回港。點選日期查看時間表、住宿和當天提醒。</p></div><div class="heading-links"><a class="text-link" href="#altitude">海拔速查</a><a class="text-link" href="#flights">航班與酒店</a></div></div>
       <div class="route-selector" tabindex="-1"><label for="day-picker">行程日期</label><select id="day-picker"></select><label class="mobile-stop" for="stops">當天時間表</label><select class="mobile-stop" id="stops"></select></div>
       <div id="daybody"></div>
       <details class="route-overview"><summary>全程日期、海拔與冬季備案</summary>
@@ -83,7 +83,7 @@
       </details>
     </section>
     <section class="scenery" aria-labelledby="scenery-title">
-      <div class="section-heading"><div><h2 id="scenery-title">沿途風景</h2><p>從林芝到拉薩，點相片查看當天的安排。</p></div></div>
+      <div class="section-heading"><div><h2 id="scenery-title">沿途風景</h2><p>從林芝到拉薩，點相片查看該站的行程與資料。</p></div></div>
       <div class="destination-grid" id="destinations"></div>
     </section>
 
@@ -175,7 +175,7 @@
 
   <section class="wrap" id="info" aria-labelledby="info-title" hidden>
     <div class="section-heading"><div><h2 id="info-title">交通、住宿與費用</h2><p>航班時間以香港及內地當地時間（UTC+8）顯示。</p></div></div>
-    <h3>航班</h3>
+    <h3 id="flights" tabindex="-1">航班</h3>
     <div class="panel tbl">
       <table>
         <thead><tr><th>日期</th><th>航班</th><th>時間</th></tr></thead>

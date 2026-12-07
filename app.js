@@ -13,8 +13,8 @@ const photoByScene = new Map([
   [S.monastery, 'monastery'], [S.jokhang, 'jokhang']
 ]);
 const destinations = [
-  [1, 'namcha', '林芝 · 索松村'], [5, 'yamdrok', '拉薩往日喀則'],
-  [7, 'namtso', '當雄 · 扎西半島'], [8, 'potala', '拉薩市區']
+  [1, S.namcha_dusk, 'namcha', '林芝 · 索松村'], [5, S.yamdrok, 'yamdrok', '拉薩往日喀則'],
+  [7, S.namtso, 'namtso', '當雄 · 扎西半島'], [8, S.potala, 'potala', '拉薩市區']
 ];
 const support = {
   1: { map: [['佛掌沙丘', '佛掌沙丘', '林芝'], ['索松村', '索松村', '林芝']] },
@@ -51,8 +51,8 @@ function photoCredit(key) {
 }
 
 byId('photo-credits').innerHTML = `<p>實景相片來自 Wikimedia Commons，經縮放及版面裁切。所示光線、積雪及湖面狀況會隨日期變化。</p><ul class="credit-list">${Object.keys(photos).map(key => `<li>${photoCredit(key)}</li>`).join('')}</ul>`;
-byId('destinations').innerHTML = destinations.map(([day, key, area]) => `
-  <a class="destination" href="#day-${day}">
+byId('destinations').innerHTML = destinations.map(([day, scene, key, area]) => `
+  <a class="destination" href="#day-${day}-stop-${DAYS[day].plan.findIndex(stop => stop.img === scene)}">
     <span class="destination-media">${photoMarkup(key, false, true)}</span>
     <span class="destination-copy"><small>D${day} · ${DAYS[day].date}</small><strong>${photos[key].label}</strong><span>${area}</span></span>
   </a>`).join('');
@@ -182,7 +182,7 @@ function renderDay(day, stopIndex) {
 }
 
 const views = ['plan', 'prep', 'expect', 'info'];
-const anchors = { itinerary: ['plan', 'itinerary-title'], altitude: ['plan', 'altitude-title'], winter: ['expect', 'winter-title'], offline: [null, 'offline-title'], credits: [null, 'credits'] };
+const anchors = { flights: ['info', 'flights'], itinerary: ['plan', 'itinerary-title'], altitude: ['plan', 'altitude-title'], winter: ['expect', 'winter-title'], offline: [null, 'offline-title'], credits: [null, 'credits'] };
 const headings = { plan: 'trip-title', prep: 'prep-title', expect: 'expect-title', info: 'info-title' };
 let currentView = 'plan';
 
@@ -207,18 +207,27 @@ function route(focus = true) {
 
   if (hash === 'credits') byId('credits').open = true;
   const target = byId(day ? (match[2] ? 'selected-stop' : `day-${day.n}`) : anchor?.[1] || headings[view]);
+  if (hash === 'altitude') document.querySelector('.route-overview').open = true;
   if (focus && target) {
     const focusTarget = hash === 'credits' ? target.querySelector('summary') : target;
     if (!focusTarget.hasAttribute('tabindex') && focusTarget.tagName !== 'SUMMARY') focusTarget.tabIndex = -1;
     focusTarget.focus({ preventScroll: true });
   }
-  if (hash === 'altitude') document.querySelector('.route-overview').open = true;
   if (anchor || day) target.scrollIntoView();
   else window.scrollTo(0, 0);
 }
 byId('stops').addEventListener('change', event => { location.hash = `day-${byId('day-picker').value}-stop-${event.target.value}`; });
 renderDay(DAYS[1], 4);
 window.addEventListener('hashchange', () => route());
+// Browsers do not fire hashchange when the selected link repeats the current route.
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('a[href^="#"]');
+  if (link && link.hash === location.hash) {
+    event.preventDefault();
+    route();
+  }
+});
 route(false);
 
 const checklistKey = 'tibet26-checks';
