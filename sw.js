@@ -1,8 +1,9 @@
 const prefix = `tibet-guide:${self.registration.scope}:`;
-const cacheName = `${prefix}v4`;
+const cacheName = `${prefix}v5`;
 const shell = new URL('./', self.registration.scope).href;
 const index = new URL('index.html', shell).href;
 const files = [
+  'guide.html', 'field-guide.css', 'field-guide.js',
   'stories.html', 'reader.js', 'story-data.js', 'styles.css', 'trip-data.js', 'app.js',
   'assets/photos/namcha.webp', 'assets/photos/basum.webp', 'assets/photos/yamdrok.webp',
   'assets/photos/namtso.webp', 'assets/photos/potala.webp',

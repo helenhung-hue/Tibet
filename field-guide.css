@@ -65,3 +65,5 @@ summary { color: #743822; font-weight: 650; }
 .hero small:empty { display: none; }
 article::after { content: ""; display: table; clear: both; }
 article .next { clear: both; display: block; }
+
+.mast-inner > a { color: inherit; text-decoration: none; }
