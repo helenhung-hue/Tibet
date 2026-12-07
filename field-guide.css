@@ -65,3 +65,5 @@ summary { cursor: pointer; }
 }
 #daybody .dayhero { width: 100%; min-width: 0; max-width: 100%; }
 .hero #count-note { color: #fffaf2; }
+
+.dayrow[aria-current="location"] { border-color: var(--accent); box-shadow: inset 3px 0 var(--accent); }

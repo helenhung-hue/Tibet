@@ -134,6 +134,10 @@ function renderDay(day, stopIndex) {
   const extra = support[n];
   const heroPhoto = photoByScene.get(day.hero);
   byId('day-picker').value = n;
+  document.querySelector('.route-selector').id = `day-${n}`;
+  const activeCard = byId('daylist').querySelector('[aria-current]');
+  activeCard?.removeAttribute('aria-current');
+  byId(`row-${n}`).setAttribute('aria-current', 'location');
 
   const facts = [['日期', dayDate(day)]];
   if (day.sleep) facts.push(['住宿海拔', `約 ${altitude(day.sleep)}`]);
@@ -202,7 +206,7 @@ function route(focus = true) {
   document.title = day ? `${day.title} · 冬遊西藏 2026` : '冬遊西藏 2026 · 行程手冊';
 
   if (hash === 'credits') byId('credits').open = true;
-  const target = byId(day ? (match[2] ? 'selected-stop' : 'day-title') : anchor?.[1] || headings[view]);
+  const target = byId(day ? (match[2] ? 'selected-stop' : `day-${day.n}`) : anchor?.[1] || headings[view]);
   if (focus && target) {
     const focusTarget = hash === 'credits' ? target.querySelector('summary') : target;
     if (!focusTarget.hasAttribute('tabindex') && focusTarget.tagName !== 'SUMMARY') focusTarget.tabIndex = -1;
