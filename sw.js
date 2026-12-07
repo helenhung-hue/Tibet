@@ -1,5 +1,5 @@
 const prefix = `tibet-guide:${self.registration.scope}:`;
-const cacheName = `${prefix}v3`;
+const cacheName = `${prefix}v4`;
 const shell = new URL('./', self.registration.scope).href;
 const index = new URL('index.html', shell).href;
 const files = [

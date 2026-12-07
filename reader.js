@@ -25,13 +25,11 @@ function renderReader() {
   const story = Object.hasOwn(placeStories, name) && placeStories[name];
   listButton.hidden = !story;
   if (story) {
-    const sources = story.sources.map(source => `<li><a href="${source.url}" target="_blank" rel="noopener">${source.label}</a></li>`).join('');
     readerPage.innerHTML = `<div class="reader-art" aria-hidden="true">${placeArt(name, false)}</div>
       <article class="reader-text"><small>第 ${story.day} 天 · ${DAYS[story.day].area}</small>
-      <h2 id="reader-title" tabindex="-1">${name}</h2>${story.body}
-      ${sources ? `<details><summary>參考資料與延伸閱讀</summary><ul>${sources}</ul></details>` : ''}</article>`;
+      <h2 id="reader-title" tabindex="-1">${name}</h2>${placeFacts(name)}</article>`;
   } else {
-    readerPage.innerHTML = `<section class="place-index"><h2 id="reader-title" tabindex="-1">景點故事</h2>
+    readerPage.innerHTML = `<section class="place-index"><h2 id="reader-title" tabindex="-1">景點資料</h2>
       <label>按行程瀏覽 <select id="reader-day"><option value="">全部景點</option>${DAYS.slice(1, 9).map(day => `<option value="${day.n}">第 ${day.n} 天 · ${day.area}</option>`).join('')}</select></label>
       <div class="place-grid">${placeCards()}</div></section>`;
     document.querySelector('#reader-day').value = selectedDay;

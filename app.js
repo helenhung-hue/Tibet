@@ -170,11 +170,11 @@ function renderDay(day) {
 
   const timeline = day.plan.map(stop => {
     const story = stopStories.find(([pattern]) => pattern.test(stop.b));
-    const storyLink = story ? `<p><button class="story-open" data-place="${story[1]}">閱讀景點故事 <span aria-hidden="true">↗</span></button></p>` : '';
+    const factsPanel = story ? `<details class="stop-facts"><summary>景點資料 · ${story[1]}</summary><div>${placeFacts(story[1])}</div></details>` : '';
     const key = photoByScene.get(stop.img);
     const picture = stop.img && stop.img !== day.hero ? `<figure class="pic">${sceneMarkup(stop.img)}${key ? `<figcaption>${photos[key].label} · <a href="#credits">相片來源</a></figcaption>` : ''}</figure>` : '';
     return `<div class="ti${stop.key ? ' key' : ''}"><div class="tm">${stop.t}</div><div class="rail" aria-hidden="true"></div>
-      <div class="body"><b>${stop.b}${stop.alt ? `<span class="altchip">${altitude(stop.alt)}</span>` : ''}</b>${stop.p ? `<p>${stop.p}</p>` : ''}${storyLink}${picture}</div></div>`;
+      <div class="body"><b>${stop.b}${stop.alt ? `<span class="altchip">${altitude(stop.alt)}</span>` : ''}</b>${stop.p ? `<p>${stop.p}</p>` : ''}${factsPanel}${picture}</div></div>`;
   }).join('');
   const hotelTel = hotel?.tel?.replace(/\s/g, '');
   const hotelCard = hotel ? `<section class="panel hotelcard"><h3>今晚住宿</h3><p><strong>${hotel.name}</strong>${hotel.en ? `<br><span class="muted">${hotel.en}</span>` : ''}</p><p>${hotel.note}</p>
