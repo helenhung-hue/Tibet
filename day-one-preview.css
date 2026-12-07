@@ -60,3 +60,8 @@ summary { color: #743822; font-weight: 650; }
   figure svg { height: 138px; }
   dl { grid-template-columns: 1fr; }
 }
+.mast label { display: flex; align-items: center; gap: .5em; font-size: .83rem; }
+.mast select { max-width: 54vw; color: var(--ink); padding: .45em; background: var(--paper); border: 1px solid var(--rule); }
+.hero small:empty { display: none; }
+article::after { content: ""; display: table; clear: both; }
+article .next { clear: both; display: block; }
