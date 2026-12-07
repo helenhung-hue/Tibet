@@ -1,0 +1,62 @@
+:root {
+  --paper: #faf7f0;
+  --ink: #282c27;
+  --accent: #9b4029;
+  --rule: #d8cdbd;
+  --serif: "Songti TC", "Noto Serif CJK TC", PMingLiU, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 16px/1.8 "PingFang TC", "Noto Sans CJK TC", system-ui, sans-serif; }
+button, select, summary { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #cb712f; outline-offset: 3px; }
+.mast { border-top: 5px solid var(--accent); background: #fffcf6; }
+.mast-inner, .hero-inner, main { width: min(1160px, 90%); margin: auto; }
+.mast-inner { display: flex; justify-content: space-between; align-items: center; min-height: 56px; }
+.mast strong { font: 800 1.35rem var(--serif); letter-spacing: .13em; }
+.mast span { color: #625747; font-size: .83rem; }
+.hero { position: relative; color: white; background-color: #303837; background-image: linear-gradient(90deg, #171f21eb 0%, #22292566 42%, transparent 77%), url("assets/photos/namcha.webp"); background-size: cover; background-position: center 47%; }
+.hero-inner { min-height: clamp(255px, 28vw, 370px); padding: 38px 0 46px; display: flex; flex-direction: column; justify-content: end; align-items: flex-start; }
+.day { border-bottom: 2px solid #edad78; padding-bottom: 4px; font-weight: bold; letter-spacing: .15em; }
+h1,h2,h3 { font-family: var(--serif); }
+h1 { margin: 12px 0 6px; font-size: clamp(38px,5.8vw,80px); line-height: 1.2; letter-spacing: -.04em; }
+.arrow { font: 400 .65em Georgia,serif; color: #ffd7b1; vertical-align: .1em; }
+.hero p { margin: 0; }
+.hero small { position: absolute; right: 12px; bottom: 4px; background: #1b2422b8; padding: 1px 6px; font-size: .65rem; }
+main { display: grid; grid-template-columns: minmax(208px, .82fr) minmax(0,2.3fr); gap: clamp(32px,5.6vw,84px); padding-block: 40px 64px; align-items: start; }
+nav { position: sticky; top: 12px; }
+nav h2 { border-top: 2px solid var(--ink); margin: 0; padding: 12px 0; font-size: 1.4rem; }
+nav button { width: 100%; display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 11px 8px; border: 0; border-bottom: 1px solid var(--rule); text-align: left; color: inherit; background: transparent; line-height: 1.5; font-size: .9rem; }
+nav button[aria-pressed=true] { background: var(--accent); color: white; border-radius: 3px; }
+nav button:hover:not([aria-pressed=true]) { background: #eee5d8; }
+time,.kicker { font-variant-numeric: tabular-nums; }
+article { border-top: 2px solid var(--accent); }
+article h2 { font-size: clamp(2.4rem,4vw,4.2rem); margin: 0; line-height: 1.23; }
+.kicker { margin: 13px 0 4px; font-size: .85rem; color: var(--accent); font-weight: 750; }
+.location { margin: 9px 0 16px; font-size: .87rem; color: #625747; }
+figure { position: relative; float: right; width: 44%; margin: 4px 0 14px 24px; border-radius: 3px; overflow: hidden; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { color: #635c50; font-size: .7rem; padding: 3px 0; }
+.lead { font: 550 clamp(1.08rem,1.55vw,1.34rem)/1.85 var(--serif); margin: 15px 0 20px; }
+dl { clear: both; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; border-block: 1px solid var(--rule); padding: 18px 0; }
+dl div:last-child { grid-column: 1/-1; }
+dt { color: var(--accent); font-weight: 700; font-size: .78rem; }
+dd { margin: 3px 0 0; }
+article h3 { font-size: 1.5rem; margin: 28px 0 6px; }
+h3 + p { margin-top: 0; }
+details { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+summary { color: #743822; font-weight: 650; }
+.next { margin-top: 24px; padding: 12px 20px; color: white; background: #293d35; border: 0; border-radius: 3px; }
+.mobile { display: none; }
+@media(max-width:720px) {
+  .mast-inner,.hero-inner,main { width: 91%; }
+  .hero-inner { min-height: 230px; padding-bottom: 42px; }
+  .hero { background-position: 58% center; }
+  .hero p { font-size: .85rem; }
+  main { display: block; padding-top: 16px; }
+  nav { display: none; }
+  .mobile { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; margin-bottom: 18px; font-weight: 650; font-size: .85rem; }
+  select { min-width: 0; width: 100%; padding: 8px; background: white; border: 1px solid var(--rule); border-radius: 3px; color: var(--ink); }
+  figure { float: none; width: 100%; margin: 12px 0; }
+  figure svg { height: 138px; }
+  dl { grid-template-columns: 1fr; }
+}
